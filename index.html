@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC Column Interaction Diagram | কলামের P-M ডায়াগ্রাম</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>RC Column Interaction Diagram <small>কলামের P-M ডায়াগ্রাম</small></h1>
+<p>P-M interaction diagram for a rectangular tied or spiral column by strain compatibility (ACI 318-style strength design, the basis of BNBC 2020 concrete design). Checks a load point and biaxial bending by Bresler's method. SI units. Learning tool.</p></header>
+<main>
+<section class="card"><h2>Section and materials</h2>
+<div class="row"><label>Width b (mm)<input id="b" type="number" step="any" value="400"></label><label>Depth h (mm)<input id="h" type="number" step="any" value="500"></label><label>Cover to bar centre (mm)<input id="cv" type="number" step="any" value="60"></label></div>
+<div class="row"><label>Bars on each b-face<input id="nB" type="number" step="1" value="4"></label><label>Bars on each h-face<input id="nH" type="number" step="1" value="2"></label><label>Bar diameter (mm)<input id="dia" type="number" step="any" value="25"></label></div>
+<p class="hint">Corners count in both faces. 4 and 2 means 8 bars: 4 along each 400 mm face.</p>
+<div class="row"><label>f'c (MPa)<input id="fc" type="number" step="any" value="28"></label><label>fy (MPa)<input id="fy" type="number" step="any" value="420"></label><label>Es (MPa)<input id="Es" type="number" step="any" value="200000"></label>
+<label>Ties<select id="tie"><option value="tied">Tied (φ = 0.65)</option><option value="spiral">Spiral (φ = 0.75)</option></select></label>
+<label>φ transition<select id="code"><option value="aci14">εty to 0.005 (ACI 318-14)</option><option value="aci19">εty to εty + 0.003 (ACI 318-19)</option></select></label></div>
+<h2>Factored load (optional)</h2>
+<div class="row"><label>Pu (kN)<input id="Pu" type="number" step="any" value="1500"></label><label>Mux (kN·m)<input id="Mux" type="number" step="any" value="200"></label><label>Muy (kN·m)<input id="Muy" type="number" step="any" value="0"></label></div>
+<p class="hint">Mux bends about the x-axis (the h dimension is the depth). Muy bends about the y-axis (b is the depth).</p>
+<button id="go" class="primary" type="button">Draw diagram and check</button>
+<p id="err" class="err" role="alert"></p></section>
+<section class="card"><h2>Interaction diagram</h2><div class="legend"><span><i style="background:#9aa"></i>Nominal (Pn, Mn)</span><span><i style="background:#1d4e89"></i>Design (φPn, φMn)</span><span><i style="background:#c0392b"></i>Load point</span></div><div id="plot"></div></section>
+<section class="card"><h2>Results / ফলাফল</h2><div id="res"><p class="hint">Press the button.</p></div></section>
+</main><footer>MIT · Heijahid · Short column only (no slenderness). Check every design against BNBC 2020 and your course notes.</footer>
+<script src="column.js"></script><script src="app.js"></script></body></html>
